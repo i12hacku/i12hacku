@@ -70,14 +70,14 @@ EXPERIENCE = [
       "sensors, PCB design, cloud services and real-time data"]),
 ]
 
-STACK = [
-    ("LANGUAGES", "C++ · Python · JavaScript · TypeScript · PHP"),
-    ("FRONTEND", "React · HTML · CSS · Bootstrap · Tailwind"),
-    ("BACKEND", "Node.js · Firebase · REST APIs"),
-    ("MOBILE", "Flutter · React Native · Android Studio"),
-    ("DATA", "MySQL · SQL Server · Firestore · Heroku"),
-    ("IOT", "Arduino · NodeMCU · ESP32 · Raspberry Pi · Sensors · PCB Design"),
-    ("TOOLING", "Docker · Git · Linux · Postman · Figma"),
+STACK = [  # (category, title, items)
+    ("LANGUAGES", "Programming Languages", "C · C++ · Python · JavaScript · TypeScript · PHP"),
+    ("FRONTEND", "Frontend Development", "HTML5 · CSS3 · React · Bootstrap · Tailwind CSS"),
+    ("BACKEND", "Backend Development", "Node.js · PHP · Python · REST APIs"),
+    ("DATA & CLOUD", "Databases & Cloud", "MySQL · Microsoft SQL Server · Firebase · Cloud Firestore"),
+    ("MOBILE", "Mobile Development", "Flutter · React Native · Android"),
+    ("IOT & TOOLS", "IoT & Development Tools",
+     "Arduino · NodeMCU · ESP32 · Raspberry Pi · Sensors · PCB Design · Git · Docker · Linux · Postman · Figma"),
 ]
 
 FOOT_LINE = "probably wiring something up, probably past midnight"
@@ -234,13 +234,32 @@ def experience():
 
 
 def stack():
-    b, y = [], 32
-    for i, (k, v) in enumerate(STACK):
-        b.append(T(48, y, k, 12, "muted", f"rise a{i+1}", 2))
-        b.append(T(154, y, v, 15, "bone", f"rise a{i+1}"))
-        y += 32
-    b.insert(0, f'  <line x1="138" y1="8" x2="138" y2="{y-24}" stroke="var(--rule)" opacity=".5"/>')
-    return 1000, y - 16, "Stack: " + ", ".join(s[0] for s in STACK), "\n".join(b)
+    """Two columns, thin horizontal separators, small uppercase labels — no cards."""
+    colx, colw, lh = (48, 524), 428, 22
+    cells = []
+    for i, (cat, title, items) in enumerate(STACK):
+        lines = [""]
+        for tok in items.split(" · "):          # break only between items
+            cand = f"{lines[-1]} · {tok}" if lines[-1] else tok
+            if len(cand) <= 50 or not lines[-1]:
+                lines[-1] = cand
+            else:
+                lines.append(tok)
+        cells.append((i, cat, title, lines))
+    b, y = [], 0
+    for r in range(0, len(cells), 2):
+        row = cells[r:r + 2]
+        h = 62 + lh * max(len(c[3]) for c in row) + 18
+        b.append(f'  <line class="draw a{r + 1}" x1="48" y1="{y + 1}" x2="952" y2="{y + 1}" stroke="var(--rule)"/>')
+        for (i, cat, title, lines), x in zip(row, colx):
+            g = [T(x, y + 30, f"{i + 1:02d} / {cat}", 11, "muted", ls=2.5),
+                 T(x, y + 54, title, 15, "bone", weight=700)]
+            for j, ln in enumerate(lines):
+                g.append(T(x, y + 80 + j * lh, ln, 13.5, "accent"))
+            b.append(f'  <g class="rise a{i + 2}">\n' + "\n".join("  " + s for s in g) + "\n  </g>")
+        y += h
+    b.append(f'  <line class="draw a8" x1="48" y1="{y + 1}" x2="952" y2="{y + 1}" stroke="var(--rule)"/>')
+    return 1000, y + 4, "Stack: " + ", ".join(s[1] for s in STACK), "\n".join(b)
 
 
 def fetch_contributions():
