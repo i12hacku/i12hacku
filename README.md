@@ -21,14 +21,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s03.svg"/><img src="assets/s03.svg" alt="03 — telemetry"/></picture>
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/i12hacku/i12hacku/output/github-contribution-grid-snake-dark.svg" />
-  <img alt="Contribution snake" src="https://raw.githubusercontent.com/i12hacku/i12hacku/output/github-contribution-grid-snake.svg" />
-</picture>
-
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/telemetry.svg"/><img src="assets/telemetry.svg" alt="Contribution telemetry"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s04.svg"/><img src="assets/s04.svg" alt="04 — the route"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/timeline.svg"/><img src="assets/timeline.svg" alt="Timeline"/></picture>
