@@ -36,7 +36,7 @@
   </style>
   <line class="draw a1" x1="48" y1="40" x2="952" y2="40" stroke="var(--rule)"/>
   <text class="mono fade a1" x="48" y="28" font-size="11" fill="var(--muted)" letter-spacing="3.5">ACTIVITY — LAST 52 WEEKS</text>
-  <text class="mono fade a1" x="952" y="28" font-size="11" fill="var(--muted)" letter-spacing="2" text-anchor="end">github.com/i12hacku</text>
+  <text class="mono fade a1" x="952" y="28" font-size="11" fill="var(--muted)" letter-spacing="2" text-anchor="end">github.com/pulithamohotti</text>
   <text class="mono fade a2" x="48" y="80" font-size="10" fill="var(--muted)" letter-spacing="1.5">DEC</text>
   <rect class="fade" style="animation-delay:0.300s" x="48" y="92" width="13" height="13" rx="2" fill="var(--ghost)" fill-opacity="1"><title>0 on 2025-12-28</title></rect>
   <rect class="fade" style="animation-delay:0.300s" x="48" y="109" width="13" height="13" rx="2" fill="var(--ghost)" fill-opacity="1"><title>0 on 2025-12-29</title></rect>

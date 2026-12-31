@@ -11,7 +11,7 @@ NAME = "Pulitha Mohotti"
 TAGLINE = "Freelance Full Stack & IoT Developer."
 LOCATION = "SRI LANKA — REMOTE"
 SITE = "pulithamohotti.com"
-GITHUB = "i12hacku"
+GITHUB = "pulithamohotti"
 
 FOCUS = "web apps · mobile apps · IoT solutions · automation"
 STATUS = "available for freelance · contracts · collaboration"
